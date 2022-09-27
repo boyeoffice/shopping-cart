@@ -8,9 +8,9 @@
     "node": "12.x"
   },
   "scripts": {
-    "dev": "debug=* NODE_PATH=./src ts-node-dev --respawn ./src/index.ts",
+    "dev": "node init && debug=* NODE_PATH=./src ts-node-dev --respawn ./src/index.ts",
     "test": "NODE_PATH=./src mocha --require ts-node/register 'test/**/*.test.ts' --timeout 20000 --exit",
-    "build": "rimraf dist && tsc",
+    "build": "node init && rimraf dist && tsc",
     "typeorm": "./node_modules/.bin/typeorm",
     "migrate:help": "./node_modules/.bin/typeorm --help",
     "migrate:create": "NODE_PATH=./src ts-node ./node_modules/.bin/typeorm migration:create --config ./src/typeorm/config/ormconfig.ts -n ",
@@ -20,6 +20,7 @@
     "migrate:drop": "NODE_PATH=./src ts-node ./node_modules/typeorm/cli.js --config ./src/typeorm/config/ormconfig.ts schema:drop",
     "migrate:sync": "NODE_PATH=./src ts-node ./node_modules/typeorm/cli.js schema:sync --config ./src/typeorm/config/ormconfig.ts schema:drop",
     "migrate:fresh": "npm run migrate:drop && npm run migrate",
+    "migrate:f:s": "npm run migrate:drop && npm run migrate && npm run db:seed",
     "db:seed": "NODE_PATH=./src ts-node ./node_modules/typeorm-seeding/dist/cli.js seed --configName ./src/typeorm/config/ormconfig-seeds.ts"
   },
   "author": "",
